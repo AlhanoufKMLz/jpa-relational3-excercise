@@ -1,7 +1,7 @@
 package com.example.jparelationalexcercise.Controller;
 
 import com.example.jparelationalexcercise.Api.ApiResponse;
-import com.example.jparelationalexcercise.Model.Teacher;
+import com.example.jparelationalexcercise.DTO.IN.TeacherDTOIN;
 import com.example.jparelationalexcercise.Service.TeacherService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -22,13 +22,13 @@ public class TeacherController {
     }
 
     @PostMapping("/add")
-    public ResponseEntity<?> addTeacher(@RequestBody @Valid Teacher teacher){
+    public ResponseEntity<?> addTeacher(@RequestBody @Valid TeacherDTOIN teacher){
         teacherService.addTeacher(teacher);
         return ResponseEntity.status(200).body(new ApiResponse("Teacher added successfully"));
     }
 
     @PutMapping("/update/{id}")
-    public ResponseEntity<?> updateTeacher(@PathVariable Integer id, @RequestBody @Valid Teacher teacher){
+    public ResponseEntity<?> updateTeacher(@PathVariable Integer id, @RequestBody @Valid TeacherDTOIN teacher){
         teacherService.updateTeacher(id, teacher);
         return ResponseEntity.status(200).body(new ApiResponse("Teacher updated successfully"));
     }

@@ -1,40 +1,50 @@
 package com.example.jparelationalexcercise.Service;
 
 import com.example.jparelationalexcercise.Api.ApiException;
+import com.example.jparelationalexcercise.DTO.IN.AddressDTOIN;
+import com.example.jparelationalexcercise.DTO.OUT.AddressDTOOUT;
 import com.example.jparelationalexcercise.Model.Address;
 import com.example.jparelationalexcercise.Model.Teacher;
 import com.example.jparelationalexcercise.Repository.AddressRepository;
 import com.example.jparelationalexcercise.Repository.TeacherRepository;
 import lombok.RequiredArgsConstructor;
+import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
 public class AddressService {
 
+    private final ModelMapper modelMapper;
     private final AddressRepository addressRepository;
     private final TeacherRepository teacherRepository;
 
 
     //BASIC CRUD
-    public List<Address> getAllAddresses(){
-        return addressRepository.findAll();
+    public List<AddressDTOOUT> getAllAddresses(){
+        List<AddressDTOOUT> address = new ArrayList<>();
+        for(Address a: addressRepository.findAll()){
+            address.add(modelMapper.map(a, AddressDTOOUT.class));
+        }
+        return address;
     }
 
-    public void addAddress(Integer teacherId, Address address){
+    public void addAddress(Integer teacherId, AddressDTOIN addressDTOIN){
         Teacher teacher = checkTeacher(teacherId);
+        Address address = modelMapper.map(addressDTOIN, Address.class);
         address.setTeacher(teacher);
         addressRepository.save(address);
     }
 
-    public void updateAddress(Integer id, Address address){
+    public void updateAddress(Integer id, AddressDTOIN addressDTOIN){
         Address oldAddress = checkAddress(id);
 
-        oldAddress.setArea(address.getArea());
-        oldAddress.setStreet(address.getStreet());
-        oldAddress.setBuildingNumber(address.getBuildingNumber());
+        oldAddress.setArea(addressDTOIN.getArea());
+        oldAddress.setStreet(addressDTOIN.getStreet());
+        oldAddress.setBuildingNumber(addressDTOIN.getBuildingNumber());
 
         addressRepository.save(oldAddress);
     }
