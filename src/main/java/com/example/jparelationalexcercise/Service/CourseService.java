@@ -3,7 +3,9 @@ package com.example.jparelationalexcercise.Service;
 import com.example.jparelationalexcercise.Api.ApiException;
 import com.example.jparelationalexcercise.DTO.IN.CourseDTOIN;
 import com.example.jparelationalexcercise.DTO.OUT.CourseDTOOUT;
+import com.example.jparelationalexcercise.DTO.OUT.StudentDTOOUT;
 import com.example.jparelationalexcercise.Model.Course;
+import com.example.jparelationalexcercise.Model.Student;
 import com.example.jparelationalexcercise.Model.Teacher;
 import com.example.jparelationalexcercise.Repository.CourseRepository;
 import com.example.jparelationalexcercise.Repository.TeacherRepository;
@@ -56,7 +58,21 @@ public class CourseService {
 
     //EXTRA ENDPOINTS
     public String getTeacherName(Integer courseId){
+        checkCourse(courseId);
         return courseRepository.findTeacherName(courseId);
+    }
+
+    public List<StudentDTOOUT> getStudentsList(Integer courseId){
+        Course course = checkCourse(courseId);
+
+        List<StudentDTOOUT> students = new ArrayList<>();
+        for(Student s: course.getStudents()){
+            students.add(modelMapper.map(s, StudentDTOOUT.class));
+        }
+
+        if(students.isEmpty()) throw new ApiException("No students found in this course");
+
+        return students;
     }
 
 

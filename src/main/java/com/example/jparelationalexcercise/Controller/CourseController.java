@@ -46,4 +46,9 @@ public class CourseController {
     public ResponseEntity<?> getTeacherName(@PathVariable Integer courseId){
         return ResponseEntity.status(200).body(new ApiResponse(courseService.getTeacherName(courseId)));
     }
+
+    @GetMapping("/get-students/{courseId}")
+    public ResponseEntity<?> getStudentsList(@PathVariable Integer courseId){
+        return ResponseEntity.status(200).body(courseService.getStudentsList(courseId));
+    }
 }

@@ -10,6 +10,6 @@ public interface CourseRepository extends JpaRepository<Course, Integer> {
 
     Course findCourseById(Integer id);
 
-    @Query("SELECT t.name FROM Teacher t WHERE t.id = (SELECT c.id FROM Course c WHERE c.id = ?1)")
+    @Query("SELECT t.name FROM Teacher t WHERE t.id = (SELECT c.teacher.id FROM Course c WHERE c.id = ?1)")
     String findTeacherName(Integer courseId);
 }
